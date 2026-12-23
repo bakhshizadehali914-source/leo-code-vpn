@@ -51,15 +51,6 @@ application ID, the TUN service name, and the relay/update protocol
 headers. Renaming those is future work, to be done with matching changes in
 the build scripts and tests.
 
-### Repository snapshot note
-
-This repository was first published as a text-only snapshot, which cannot
-carry binary files. The 72 binary assets (fonts, launcher/tray icons, logo,
-screenshots) are listed in [OMITTED-BINARIES.md](OMITTED-BINARIES.md) and
-are **not in this tree yet**, so it is not build-complete until they are
-restored from upstream. The translated READMEs under `docs/readme/` are
-upstream's and still describe Arman VPN downloads.
-
 ## Features
 
 Inherited from Arman VPN:
@@ -83,8 +74,7 @@ Inherited from Arman VPN:
 ## Building
 
 The Flutter app lives in `app/` and the Go core in `core/`. See
-`core/doc/DEVELOPMENT.md` and the scripts in `scripts/`. Note the
-snapshot note above: restore the omitted binary assets first.
+`core/doc/DEVELOPMENT.md` and the scripts in `scripts/`.
 
 ## Known limitations
 
