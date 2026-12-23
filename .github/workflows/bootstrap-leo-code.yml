@@ -1,0 +1,32 @@
+name: Bootstrap Leo Code
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/bootstrap-leo-code.yml'
+permissions:
+  contents: write
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Import upstream and apply Leo Code changes
+        run: |
+          set -euo pipefail
+          git clone https://github.com/armanlife/arman-vpn-client.git /tmp/upstream
+          cd /tmp/upstream
+          git checkout d42be7573ae36d512dd178b54b61304174a53c3e
+          rm -rf .git
+          cat "$GITHUB_WORKSPACE"/bootstrap/leo.patch.b64.* | base64 -d > /tmp/leo.patch
+          patch -p1 < /tmp/leo.patch
+          cd "$GITHUB_WORKSPACE"
+          rsync -a --exclude='.git/' --exclude='bootstrap/' --exclude='.github/workflows/bootstrap-leo-code.yml' /tmp/upstream/ ./
+          rm -rf bootstrap .github/workflows/bootstrap-leo-code.yml
+          git config user.name "Ali Bakhshizadeh"
+          git config user.email "bakhshizadehali914@gmail.com"
+          git add -A
+          git commit -m "Leo Code: initial public release (GPL-3.0 fork of Arman VPN)" -m "Forked from armanlife/arman-vpn-client at d42be7573ae36d512dd178b54b61304174a53c3e with full attribution. Rebranded to Leo Code, charcoal/orange visual identity, update channel separated from upstream."
+          git push origin HEAD:main
