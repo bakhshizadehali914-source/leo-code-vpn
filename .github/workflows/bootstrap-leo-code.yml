@@ -23,8 +23,8 @@ jobs:
           cat "$GITHUB_WORKSPACE"/bootstrap/leo.patch.b64.* | base64 -d > /tmp/leo.patch
           patch -p1 < /tmp/leo.patch
           cd "$GITHUB_WORKSPACE"
-          rsync -a --exclude='.git/' --exclude='bootstrap/' --exclude='.github/workflows/bootstrap-leo-code.yml' /tmp/upstream/ ./
-          rm -rf bootstrap .github/workflows/bootstrap-leo-code.yml
+          rsync -a --exclude='.git/' --exclude='bootstrap/' --exclude='.github/workflows/' /tmp/upstream/ ./
+          rm -rf bootstrap
           git config user.name "Ali Bakhshizadeh"
           git config user.email "bakhshizadehali914@gmail.com"
           git add -A
