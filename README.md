@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/logo.png" alt="Leo Code logo" width="180"></p>
+
 # Leo Code
 
 **Leo Code** is a free, open-source VPN client for Android, Windows, macOS,
